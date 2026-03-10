@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sticky Notes App</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+h1{
+margin-top:20px;
+}
+
+#addBtn{
+padding:10px 20px;
+background:#007bff;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:20px;
+}
+
+.note{
+background:#fff475;
+width:200px;
+height:200px;
+padding:10px;
+margin:10px;
+border-radius:8px;
+box-shadow:0 2px 5px rgba(0,0,0,0.2);
+position:relative;
+}
+
+.note textarea{
+width:100%;
+height:80%;
+border:none;
+outline:none;
+background:transparent;
+resize:none;
+}
+
+.delete{
+position:absolute;
+top:5px;
+right:5px;
+background:red;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Sticky Notes App</h1>
+
+<button id="addBtn">Add Note</button>
+
+<div class="container" id="notesContainer"></div>
+
+<script>
+
+const addBtn = document.getElementById("addBtn")
+const container = document.getElementById("notesContainer")
+
+addBtn.addEventListener("click",function(){
+
+const note = document.createElement("div")
+note.classList.add("note")
+
+note.innerHTML = `
+<button class="delete">X</button>
+<textarea placeholder="Write your note..."></textarea>
+`
+
+container.appendChild(note)
+
+note.querySelector(".delete").addEventListener("click",()=>{
+note.remove()
+})
+
+})
+
+</script>
+
+</body>
+</html>
